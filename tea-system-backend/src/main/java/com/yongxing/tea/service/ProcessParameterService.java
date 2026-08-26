@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -53,7 +55,14 @@ public class ProcessParameterService {
         List<StageRequest> stages = request.getStages();
         int totalDuration = 0;
         if (stages != null) {
+            Set<Integer> stageNumbers = new HashSet<>();
             for (StageRequest s : stages) {
+                if (!stageNumbers.add(s.getStageNo())) {
+                    throw new IllegalArgumentException("阶段序号不能重复：" + s.getStageNo());
+                }
+                if (s.getSpeedMin() > s.getSpeedMax()) {
+                    throw new IllegalArgumentException("阶段" + s.getStageNo() + "的最低转速不能大于最高转速");
+                }
                 totalDuration += s.getDuration();
             }
         }

@@ -4,8 +4,8 @@
     <div class="hero-banner">
       <div class="hero-content">
         <div class="hero-text">
-          <h1>茶叶揉捻工艺智能管理系统</h1>
-          <p class="hero-sub">Tea Rolling Intelligent Management System</p>
+          <h1>茶揉智策工艺参数优化与追溯系统</h1>
+          <p class="hero-sub">Tea Rolling Optimization &amp; Traceability System</p>
           <div class="hero-tags">
             <span class="tag" v-for="tag in heroTags" :key="tag">{{ tag }}</span>
           </div>
@@ -141,7 +141,7 @@
 
     <!-- 底部信息 -->
     <div class="footer-bar">
-      <p>安溪永兴机械有限公司 · 福建理工大学 · 茶叶揉捻工艺智能管理系统 v1.0</p>
+      <p>安溪永兴机械有限公司 · 福建理工大学 · 茶揉智策工艺参数优化与追溯系统 V1.0</p>
     </div>
   </div>
 </template>

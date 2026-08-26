@@ -5,8 +5,11 @@
         <div class="logo-row">
           <img src="/icon/logo.png" class="login-logo-img" />
           <div class="logo-text">
-            <h1>茶叶揉捻工艺系统</h1>
-            <p>Tea Rolling Processing System</p>
+            <h1>
+              <span class="brand-primary">茶揉智策</span>
+              <span class="brand-product">工艺参数优化与追溯系统</span>
+            </h1>
+            <p>Tea Rolling Optimization &amp; Traceability System</p>
           </div>
         </div>
         <div class="divider-line"></div>
@@ -83,7 +86,7 @@ const formRef = ref()
 const loading = ref(false)
 
 const form = reactive({ username: '', realName: '', password: '', confirmPassword: '' })
-const features = ['六大茶类工艺管理', '智能揉捻参数推荐', '多维度工艺对比分析', '设备状态实时监控']
+const features = ['六大茶类工艺管理', '智能揉捻参数推荐', '多维度工艺对比分析', '设备台账与状态维护']
 
 const validatePass = (rule, value, callback) => {
   if (value !== form.password) callback(new Error('两次输入密码不一致'))
@@ -140,7 +143,13 @@ async function handleRegister() {
   border-radius: 50%; padding: 6px;
   backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);
 }
-.logo-text h1 { font-size: 28px; font-weight: 700; letter-spacing: 2px; margin-bottom: 4px; }
+.logo-text { min-width: 0; }
+.logo-text h1 { margin: 0 0 6px; line-height: 1.15; }
+.brand-primary { display: block; font-size: 31px; font-weight: 800; letter-spacing: 4px; }
+.brand-product {
+  display: block; margin-top: 5px; font-size: 20px; font-weight: 600;
+  letter-spacing: 1.5px; white-space: nowrap; opacity: 0.94;
+}
 .logo-text p { font-size: 13px; opacity: 0.85; letter-spacing: 1px; }
 
 .divider-line { width: 60px; height: 3px; background: rgba(255,255,255,0.6); border-radius: 2px; margin-bottom: 24px; }
@@ -205,5 +214,11 @@ async function handleRegister() {
   .login-left { flex: none; padding: 40px 30px; min-height: 35vh; }
   .login-right { flex: none; padding: 30px; }
   .intro-text h2 { font-size: 22px; }
+}
+
+@media (max-width: 520px) {
+  .login-logo-img { width: 54px; height: 54px; }
+  .brand-primary { font-size: 25px; }
+  .brand-product { font-size: 16px; white-space: normal; }
 }
 </style>

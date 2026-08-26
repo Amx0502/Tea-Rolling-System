@@ -47,6 +47,13 @@
             <el-option v-for="o in origins" :key="o.id" :label="o.name" :value="o.id" />
           </el-select>
         </el-form-item>
+        <el-form-item label="叶龄">
+          <el-select v-model="query.leafAge" placeholder="请选择" clearable style="width:140px">
+            <el-option label="嫩叶" value="嫩叶" />
+            <el-option label="中老叶" value="中老叶" />
+            <el-option label="老叶" value="老叶" />
+          </el-select>
+        </el-form-item>
         <el-form-item label="日期">
           <el-date-picker
             v-model="query.processDate"
@@ -78,6 +85,7 @@
           <div class="result-card-header">
             <div class="result-title-block">
               <div class="match-badge">#{{ (currentPage - 1) * pageSize + idx + 1 }}</div>
+              <div class="score-badge">匹配得分 {{ item.matchScore }}</div>
               <div class="cat-badge-big">
                 <img :src="getCatImage(item.categoryId)" class="cat-icon-img" />
                 <span>{{ item.categoryName }}</span>
@@ -111,6 +119,12 @@
               <el-icon size="14" color="#81c784"><Timer /></el-icon>
               <span>{{ item.stageCount }}阶段 / {{ item.totalDuration }}min</span>
             </div>
+          </div>
+
+          <div class="match-reasons" v-if="item.matchReasons?.length">
+            <el-tag v-for="reason in item.matchReasons" :key="reason" size="small" effect="plain">
+              {{ reason }}
+            </el-tag>
           </div>
 
           <div class="stage-section">
@@ -162,7 +176,7 @@ const categories = ref([])
 const allVarieties = ref([])
 const equipments = ref([])
 const origins = ref([])
-const query = ref({ categoryId: null, varietyId: null, equipmentId: null, originId: null, processDate: null })
+const query = ref({ categoryId: null, varietyId: null, equipmentId: null, originId: null, leafAge: null, processDate: null })
 const results = ref([])
 const hasQueried = ref(false)
 const currentPage = ref(1)
@@ -196,7 +210,13 @@ async function handleQuery() {
   hasQueried.value = true
   currentPage.value = 1
   const res = await recommendApi.query(query.value)
-  results.value = res.data
+  results.value = res.data.map(result => ({
+    ...result.parameter,
+    matchScore: result.totalScore,
+    matchReasons: result.matchReasons,
+    dimensionScores: result.dimensionScores,
+    dateDistanceDays: result.dateDistanceDays
+  }))
 }
 
 onMounted(async () => {
@@ -289,6 +309,14 @@ onMounted(async () => {
 .match-badge {
   background: #e8f5e9; color: #2e7d32; font-size: 12px; font-weight: 700;
   padding: 4px 10px; border-radius: 10px;
+}
+.score-badge {
+  background: #1b5e20; color: #fff; font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 10px;
+}
+.match-reasons {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px;
+  padding: 10px; border-radius: 10px; background: #f7fbf4;
 }
 .cat-badge-big {
   display: inline-flex; align-items: center; gap: 6px;

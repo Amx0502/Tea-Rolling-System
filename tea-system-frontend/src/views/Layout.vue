@@ -6,7 +6,7 @@
           <img src="/icon/logo.png" class="brand-logo-img" />
           <div class="brand-text" v-show="!isCollapsed">
             <h3>永兴机械</h3>
-            <p>茶叶揉捻系统</p>
+            <p>茶揉智策系统</p>
           </div>
         </div>
       </div>
@@ -50,7 +50,7 @@
       <header class="top-header">
         <div class="header-title">
           <h2>{{ pageTitle }}</h2>
-          <p class="breadcrumb">茶叶揉捻工艺管理系统 / {{ pageTitle }}</p>
+          <p class="breadcrumb">茶揉智策工艺参数优化与追溯系统 / {{ pageTitle }}</p>
         </div>
         <div class="header-actions">
           <div class="time-display">{{ currentTime }}</div>
@@ -100,7 +100,7 @@ const menuItems = [
 
 const pageTitle = computed(() => {
   const item = menuItems.find(i => i.path === route.path)
-  return item ? item.title : '茶叶揉捻工艺系统'
+  return item ? item.title : '茶揉智策工艺参数优化与追溯系统'
 })
 
 const currentTime = ref('')

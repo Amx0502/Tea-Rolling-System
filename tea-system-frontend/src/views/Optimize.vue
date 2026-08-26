@@ -110,7 +110,7 @@
             <el-icon size="18" color="#2e7d32"><Checked /></el-icon>
             <span style="font-weight:600;color:#1b5e20">优化结果</span>
             <el-tag type="success" size="small" style="margin-left:auto">
-              海拔系数：{{ round(result.altitudeFactor) }} / 含水率系数：{{ round(result.moistureFactor) }}
+              {{ result.formulaVersion }} / 海拔系数：{{ round(result.altitudeFactor) }} / 含水率系数：{{ round(result.moistureFactor) }}
             </el-tag>
           </div>
         </template>
@@ -151,6 +151,12 @@
             <div class="summary-label">总时长</div>
             <div class="summary-value">{{ result.optimized.totalDuration }} min</div>
           </div>
+        </div>
+        <div class="formula-trace">
+          <span>基准工艺 #{{ result.baseParameterId }}</span>
+          <span>推荐得分 {{ result.recommendationScore }}</span>
+          <span>基准/输入海拔 {{ result.baseAltitude }}m → {{ result.inputAltitude }}m</span>
+          <span>基准/输入含水率 {{ result.baseMoistureContent }}% → {{ result.inputMoistureContent }}%</span>
         </div>
       </el-card>
 
@@ -371,7 +377,16 @@ async function saveRecord() {
     categoryId: opt.categoryId, varietyId: opt.varietyId, equipmentId: opt.equipmentId, originId: opt.originId,
     teaGrade: opt.teaGrade, leafAge: opt.leafAge, teaWeight: opt.teaWeight, moistureContent: opt.moistureContent,
     processDate: opt.processDate, operator: userStore.userInfo?.realName || userStore.userInfo?.username || '未知',
-    actualStages: JSON.stringify(opt.stages), remark: opt.remark
+    actualStages: JSON.stringify(opt.stages),
+    baseParameterId: result.value.baseParameterId,
+    baseAltitude: result.value.baseAltitude,
+    inputAltitude: result.value.inputAltitude,
+    baseMoistureContent: result.value.baseMoistureContent,
+    inputMoistureContent: result.value.inputMoistureContent,
+    altitudeFactor: result.value.altitudeFactor,
+    moistureFactor: result.value.moistureFactor,
+    formulaVersion: result.value.formulaVersion,
+    remark: opt.remark
   }
   await processRecordApi.save(record)
   ElMessage.success('已保存为生产记录')
@@ -445,6 +460,11 @@ onMounted(async () => {
 }
 .summary-label { font-size: 12px; color: #90a4ae; margin-bottom: 4px; }
 .summary-value { font-size: 15px; color: #1b5e20; font-weight: 600; }
+.formula-trace {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px;
+  padding: 10px 12px; border-radius: 10px; background: #f1f8e9;
+  color: #4b6f4e; font-size: 12px;
+}
 .cat-icon-img {
   width: 22px;
   height: 22px;

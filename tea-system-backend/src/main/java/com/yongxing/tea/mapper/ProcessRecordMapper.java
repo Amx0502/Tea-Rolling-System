@@ -18,9 +18,13 @@ public interface ProcessRecordMapper {
     List<ProcessRecord> findAll();
 
     @Insert("INSERT INTO process_record (category_id, variety_id, equipment_id, origin_id, tea_grade, leaf_age, " +
-            "tea_weight, moisture_content, process_date, operator, actual_stages, remark) " +
+            "tea_weight, moisture_content, process_date, operator, actual_stages, base_parameter_id, " +
+            "base_altitude, input_altitude, base_moisture_content, input_moisture_content, altitude_factor, " +
+            "moisture_factor, formula_version, remark) " +
             "VALUES (#{categoryId}, #{varietyId}, #{equipmentId}, #{originId}, #{teaGrade}, #{leafAge}, " +
-            "#{teaWeight}, #{moistureContent}, #{processDate}, #{operator}, #{actualStages}, #{remark})")
+            "#{teaWeight}, #{moistureContent}, #{processDate}, #{operator}, #{actualStages}, #{baseParameterId}, " +
+            "#{baseAltitude}, #{inputAltitude}, #{baseMoistureContent}, #{inputMoistureContent}, #{altitudeFactor}, " +
+            "#{moistureFactor}, #{formulaVersion}, #{remark})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(ProcessRecord record);
 

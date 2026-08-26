@@ -30,6 +30,13 @@ request.interceptors.response.use(
     return res
   },
   (error) => {
+    if (error.response?.status === 401) {
+      const userStore = useUserStore()
+      userStore.logout()
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login'
+      }
+    }
     ElMessage.error(error.response?.data?.message || '网络错误')
     return Promise.reject(error)
   }

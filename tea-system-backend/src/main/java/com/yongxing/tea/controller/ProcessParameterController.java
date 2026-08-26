@@ -6,6 +6,7 @@ import com.yongxing.tea.entity.ProcessParameter;
 import com.yongxing.tea.service.ProcessParameterService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -27,7 +28,7 @@ public class ProcessParameterController {
     }
 
     @PostMapping("/save")
-    public ApiResponse<Void> save(@RequestBody ProcessParamRequest request) {
+    public ApiResponse<Void> save(@Valid @RequestBody ProcessParamRequest request) {
         processParameterService.save(request);
         return ApiResponse.success();
     }

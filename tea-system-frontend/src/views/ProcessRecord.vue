@@ -159,6 +159,17 @@
             <span><b>操作员：</b>{{ detail.operator }}</span>
           </div>
         </div>
+        <div v-if="detail.formulaVersion" class="traceability-card">
+          <div class="detail-subtitle">优化依据与追溯信息</div>
+          <div class="traceability-grid">
+            <span><b>公式版本：</b>{{ detail.formulaVersion }}</span>
+            <span><b>基准参数：</b>#{{ detail.baseParameterId || '-' }}</span>
+            <span><b>海拔基准/输入：</b>{{ detail.baseAltitude ?? '-' }}m / {{ detail.inputAltitude ?? '-' }}m</span>
+            <span><b>含水率基准/输入：</b>{{ detail.baseMoisture ?? '-' }}% / {{ detail.inputMoisture ?? '-' }}%</span>
+            <span><b>海拔修正系数：</b>{{ formatFactor(detail.altitudeFactor) }}</span>
+            <span><b>含水率修正系数：</b>{{ formatFactor(detail.moistureFactor) }}</span>
+          </div>
+        </div>
         <div class="detail-stages">
           <div class="detail-subtitle">各阶段工艺参数</div>
           <el-table :data="detail.stages" size="small" border style="width:100%">
@@ -295,6 +306,12 @@ function getCatColor(id) {
 }
 function getCatImage(id) {
   return teaImages[id] || ''
+}
+
+function formatFactor(value) {
+  if (value === null || value === undefined || value === '') return '-'
+  const number = Number(value)
+  return Number.isFinite(number) ? number.toFixed(4) : value
 }
 
 const filterVarieties = computed(() => {
@@ -461,6 +478,20 @@ onMounted(async () => {
 .detail-subtitle {
   font-size: 14px; font-weight: 600; color: #1b5e20;
   margin-bottom: 8px;
+}
+.traceability-card {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #c8e6c9;
+  border-radius: 10px;
+  background: #f6fbf3;
+}
+.traceability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 20px;
+  font-size: 13px;
+  color: #424242;
 }
 .detail-remark {
   margin-top: 12px;

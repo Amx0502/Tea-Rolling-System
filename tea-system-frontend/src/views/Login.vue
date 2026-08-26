@@ -5,8 +5,11 @@
         <div class="logo-row">
           <img src="/icon/logo.png" class="login-logo-img" />
           <div class="logo-text">
-            <h1>茶叶揉捻工艺系统</h1>
-            <p>Tea Rolling Processing System</p>
+            <h1>
+              <span class="brand-primary">茶揉智策</span>
+              <span class="brand-product">工艺参数优化与追溯系统</span>
+            </h1>
+            <p>Tea Rolling Optimization &amp; Traceability System</p>
           </div>
         </div>
         <div class="divider-line"></div>
@@ -155,11 +158,22 @@ async function handleLogin() {
   border: 2px solid rgba(255,255,255,0.3);
 }
 
-.logo-text h1 {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 4px;
+.logo-text { min-width: 0; }
+.logo-text h1 { margin: 0 0 6px; line-height: 1.15; }
+.brand-primary {
+  display: block;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+.brand-product {
+  display: block;
+  margin-top: 5px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  opacity: 0.94;
 }
 
 .logo-text p {
@@ -345,5 +359,11 @@ async function handleLogin() {
   .intro-text h2 { font-size: 24px; }
   .process-flow { gap: 8px; }
   .flow-item { padding: 6px 12px; font-size: 12px; }
+}
+
+@media (max-width: 520px) {
+  .login-logo-img { width: 54px; height: 54px; }
+  .brand-primary { font-size: 25px; }
+  .brand-product { font-size: 16px; white-space: normal; }
 }
 </style>

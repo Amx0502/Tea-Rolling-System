@@ -27,6 +27,25 @@ public interface ProcessParameterMapper {
             "</script>")
     List<ProcessParameter> findByCondition(ProcessParameter param);
 
+    /**
+     * 推荐候选集只使用茶类和日期窗口进行约束，其余维度由服务层评分，
+     * 避免先完全匹配后再评分导致“部分匹配”失效。
+     */
+    @Select("<script>" +
+            "SELECT p.*, c.name as category_name, v.name as variety_name, e.model as equipment_model, o.name as origin_name " +
+            "FROM process_parameter p " +
+            "LEFT JOIN tea_category c ON p.category_id = c.id " +
+            "LEFT JOIN tea_variety v ON p.variety_id = v.id " +
+            "LEFT JOIN equipment e ON p.equipment_id = e.id " +
+            "LEFT JOIN origin o ON p.origin_id = o.id " +
+            "<where>" +
+            "<if test='categoryId != null'> AND p.category_id = #{categoryId}</if>" +
+            "<if test='processDate != null'> AND p.process_date BETWEEN DATE_SUB(#{processDate}, INTERVAL 30 DAY) AND DATE_ADD(#{processDate}, INTERVAL 30 DAY)</if>" +
+            "</where>" +
+            "ORDER BY p.id DESC" +
+            "</script>")
+    List<ProcessParameter> findRecommendationCandidates(ProcessParameter param);
+
     @Select("SELECT p.*, c.name as category_name, v.name as variety_name, e.model as equipment_model, o.name as origin_name " +
             "FROM process_parameter p " +
             "LEFT JOIN tea_category c ON p.category_id = c.id " +

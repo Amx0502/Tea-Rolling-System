@@ -20,6 +20,14 @@ public class ProcessRecord {
     private LocalDate processDate;
     private String operator;
     private String actualStages;
+    private Integer baseParameterId;
+    private Integer baseAltitude;
+    private Integer inputAltitude;
+    private BigDecimal baseMoistureContent;
+    private BigDecimal inputMoistureContent;
+    private BigDecimal altitudeFactor;
+    private BigDecimal moistureFactor;
+    private String formulaVersion;
     private String remark;
     private LocalDateTime createdAt;
 
